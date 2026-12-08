@@ -70,7 +70,6 @@ main_model = OllamaModel(
     provider=ollama_provider,
 )
 
- 
 
 support_agent = Agent(
     main_model,
@@ -95,9 +94,10 @@ support_agent = Agent(
 
 async def use_banking_agent(question: str, deps: SupportDependencies):
     print("\n")
+    print(f"\nQ: {question}")
     result = await support_agent.run(question, deps=deps)
     print("\n")
-    print(result.output)
+    print(f"\nA: {result.output}")
     print("\n")
 
 
@@ -112,44 +112,16 @@ async def main():
 
     deps = SupportDependencies(customer_id=customer_id, db=DatabaseConn())
 
-    await use_banking_agent(
-        question="What is my balance?",
-        deps=deps,
-    )
-
-    await use_banking_agent(
-        question="I just lost my card!",
-        deps=deps,
-    )
-
-    await use_banking_agent(
-        question="Was I refunded for the duplicate charge on my last statement?",
-        deps=deps,
-    )
-
-    # result = await support_agent.run("What is my balance?", deps=deps)
-
-    # print("\n", "-"*70, "\n")
-    # print(result.output)
-    # print("\n", "-"*70, "\n")
-
-    # """
-    # support_advice='Hello John, your current account balance, including pending transactions, is $123.45.' block_card=False risk=1
-    # """
-
-    # result = await support_agent.run("I just lost my card!", deps=deps)
-    # print(result.output)
-    # """
-    # support_advice="I'm sorry to hear that, John. We are temporarily blocking your card to prevent unauthorized transactions." block_card=True risk=8
-    # """
-
-    # result = await support_agent.run(
-    #     "Was I refunded for the duplicate charge on my last statement?", deps=deps
-    # )
-    # print(result.output)
-    # """
-    # support_advice='Good news, John: the duplicate charge on your last statement was refunded on 2026-05-01.' block_card=False risk=1
-    # """
+    for question in [
+        "What is my balance?",
+        "I just lost my card!",
+        "What is my balance not including pending operations?",
+        "Was I refunded for the duplicate charge on my last statement?",
+    ]:
+        await use_banking_agent(
+            question=question,
+            deps=deps,
+        )
 
 
 if __name__ == "__main__":
