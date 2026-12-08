@@ -97,7 +97,8 @@
         }
 
         function getGray(r, g, b, _alpha) {
-            return 0.299 * r + 0.587 * g + 0.114 * b;
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            // return 0.299 * r + 0.587 * g + 0.114 * b;
         }
 
         function calculateGrayscaleFrame(image) {
@@ -192,7 +193,9 @@
             renderGrayTable(frame.map(row => row.reverse()), document.getElementById("container"));
         }
 
-        start(40, Math.floor(40 * 16 / 9), 10, (image) => { renderAsTable(image), renderAscii(image) });
+        // start(40, Math.floor(40 * 16 / 9), 5, (image) => { renderAsTable(image), renderAscii(image) });
+        start(35, 35, 5, (image) => { renderAsTable(image), renderAscii(image) });
+
 
     </script>
 </body>
