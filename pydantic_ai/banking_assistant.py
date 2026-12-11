@@ -1,8 +1,10 @@
 from dataclasses import dataclass
+import json
+import re
 import sys
 
-from pydantic import BaseModel, Field
-from pydantic_ai import Agent, Capability, ModelSettings, NativeOutput, RunContext
+from pydantic import BaseModel, Field, ValidationError
+from pydantic_ai import Agent, Capability, ModelRetry, ModelSettings, NativeOutput, RunContext
 from pydantic_ai.models.openai import OpenAIResponsesModel
 from pydantic_ai.providers.openai import OpenAIProvider
 from pydantic_ai.models.ollama import OllamaModel
@@ -90,7 +92,35 @@ support_agent = Agent(
     retries=3,
     model_settings=ModelSettings(temperature=0.0),
 )
+def _extract_json_object(raw: str) -> str | None:
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip(), flags=re.IGNORECASE | re.MULTILINE)
+    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+    return match.group(0) if match else None
 
+@support_agent.output_validator
+async def recover_json_output(
+    ctx: RunContext[SupportDependencies],
+    output: SupportOutput | str,
+) -> SupportOutput:
+    if isinstance(output, SupportOutput):
+        return output
+
+    candidate = _extract_json_object(output)
+    
+    if candidate:
+        try:
+            # Normalizza eventuale "True"/"False" Python-style se il modello sbaglia maiuscole
+            normalized = re.sub(r"\bTrue\b", "true", candidate)
+            normalized = re.sub(r"\bFalse\b", "false", normalized)
+            return SupportOutput.model_validate_json(normalized)
+        except (ValidationError, json.JSONDecodeError):
+            pass
+
+    raise ModelRetry(
+        "Your output was not valid JSON matching SupportOutput. "
+        "Return ONLY a valid JSON object with keys: "
+        "'support_advice' (str), 'block_card' (bool), and 'risk' (int 0..10)."
+    )
 
 async def use_banking_agent(question: str, deps: SupportDependencies):
     print("\n")
