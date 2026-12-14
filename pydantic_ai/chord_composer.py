@@ -79,15 +79,15 @@ class ReviewVerdict(BaseModel):
     )
 
 
-arranger_agent = Agent(
+generator_agent = Agent(
     ollama_model,
-    instructions=[REVIEWER_INSTRUCTIONS],
+    instructions=[GENERATOR_INSTRUCTIONS],
 )
 
 reviewer_agent = Agent(
     ollama_model,
     output_type=NativeOutput(ReviewVerdict),
-    instructions=[GENERATOR_INSTRUCTIONS],
+    instructions=[REVIEWER_INSTRUCTIONS],
 )
 
 
@@ -95,17 +95,18 @@ def generate_accompainment(melody: str, max_iters: int = 10):
     base_generator_prompt = f"""
                 Create a chord guitar accompainment for the following melody: 
                 {melody}
-                Create the content of a chirdmode lilypons section
+                Create the content of a chordmode lilypond section
                 Infer and respect tonality
                 Prefer a pop style arrangement
+                Output only chirds; no comments, no explaination
         """
     last_output = "*"
-    
+
     generator_prompt = base_generator_prompt
 
     for _ in range(max_iters):
 
-        generator_attempt = arranger_agent.run_sync(generator_prompt)
+        generator_attempt = generator_agent.run_sync(generator_prompt)
 
         last_output = generator_attempt.output
 
@@ -129,8 +130,9 @@ def generate_accompainment(melody: str, max_iters: int = 10):
         if revision_verdict.approved:
             return last_output
 
-        generator_prompt =  f"""
-            For your previous output: 
+        generator_prompt = f"""
+            lilypond
+            Correct the following chord section for formal errors
             <<
             {last_output}
             >>
@@ -141,17 +143,11 @@ def generate_accompainment(melody: str, max_iters: int = 10):
             {revision_verdict.feedback}
             >>
 
-            Rewrite the output keeping the errors detected in count
+            Just correct errors, do not alter the chord sequence itself
+            Output only chirds; no comments, no explaination
 
-            Remember that your task is to write the chords part
 
-            Do NOT add any comments in response to the correction, just output the corrected chords
 
-            Remenber that your original task is the following:
-
-            <<
-            {base_generator_prompt}
-            >>
         """
 
     return last_output
