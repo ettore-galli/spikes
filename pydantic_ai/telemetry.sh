@@ -1,0 +1,1 @@
+docker run --rm -it -p 4318:4318 --name otel-tui ymtdzzz/otel-tui:latest
