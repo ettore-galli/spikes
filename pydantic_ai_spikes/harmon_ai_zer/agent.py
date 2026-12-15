@@ -1,10 +1,18 @@
+from dataclasses import dataclass
 from fractions import Fraction
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
-from pydantic_ai import Agent, ModelSettings, NativeOutput
-
+from pydantic_ai import Agent, ModelMessage, ModelSettings, NativeOutput, RunContext
+from pydantic_ai.capabilities import ProcessHistory
 from pydantic_ai_spikes.harmon_ai_zer.model import ollama_model
+
+
+@dataclass
+class AgentDeps:
+    locale: str = "it-IT"
+    max_words: int | None = None
+
 
 GENERATOR_INSTRUCTIONS = """
     Sei un arrangiatore musicale
@@ -50,6 +58,9 @@ class Bar(BaseModel):
     def __str__(self):
         return "\t".join([str(chord) for chord in self.chords])
 
+    def __repr__(self):
+        return str([chord for chord in self.chords])
+
 
 class Arrangement(BaseModel):
     bars: list[Bar]
@@ -70,20 +81,47 @@ class Chord(BaseModel):
     )
 
 
-generator_agent = Agent(
-    ollama_model,
-    output_type=NativeOutput(Arrangement),
-    instructions=[GENERATOR_INSTRUCTIONS],
-    retries={"output": 10},
-    model_settings=ModelSettings(temperature=0.0),
-)
+def history_processor(
+    ctx: RunContext[AgentDeps],
+    messages: list[ModelMessage],
+) -> list[ModelMessage]:
+    print(messages[0])
+    print(
+        f"processing history: {[msg.parts[0].content[:5]+ '...' for msg in messages]}"
+    )
+    return messages
 
 
-def create_agent() -> Agent[None, str]:
-    return Agent(
+@dataclass
+class ValidationDeps: ...
+
+
+def create_agent() -> Agent[AgentDeps, str]:
+    agent = Agent(
         ollama_model,
         output_type=NativeOutput(Arrangement),
         instructions=[GENERATOR_INSTRUCTIONS],
         retries={"output": 5},
         model_settings=ModelSettings(temperature=0.0),
+        deps_type=AgentDeps,
+        capabilities=[ProcessHistory(history_processor)],
     )
+
+    # 1) Controllo deterministico economico: tag e lunghezza
+    @agent.output_validator
+    def check_output(
+        ctx: RunContext[ValidationDeps], output: Arrangement
+    ) -> Arrangement:
+        print(f"Output validator: {repr(output)}")
+
+        return output
+
+    @agent.instructions
+    def input_preprocessing(ctx: RunContext[AgentDeps]) -> str:
+        raw_prompt = (
+            ctx.prompt if isinstance(ctx.prompt, str) else str(ctx.prompt or "")
+        )
+        print(f"Preprocessing: {raw_prompt}")
+        return raw_prompt.strip()
+
+    return agent

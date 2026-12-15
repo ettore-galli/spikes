@@ -4,7 +4,7 @@ from typing import Any, Callable, Literal
 from pydantic import BaseModel, Field, field_validator
 from pydantic_ai import Agent, ModelRetry, ModelSettings, NativeOutput, RunContext
 
-from pydantic_ai_spikes.harmon_ai_zer.agent import create_agent
+from pydantic_ai_spikes.harmon_ai_zer.agent import AgentDeps, create_agent
 from pydantic_ai_spikes.harmon_ai_zer.model import ollama_model
 
 PROMPT = ">> "
@@ -13,7 +13,7 @@ PROMPT = ">> "
 def cli_loop(agent: Agent, console_response: Callable[..., Any]):
     while True:
         user_input = str(input(PROMPT))
-        response = agent.run_sync(user_input)
+        response = agent.run_sync(user_input, deps=AgentDeps())
         console_response("\n", "-" * 78, "\n", response.output, "\n", "-" * 78, "\n")
 
 
