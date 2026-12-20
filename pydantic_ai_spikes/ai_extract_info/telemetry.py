@@ -1,7 +1,7 @@
 import os
 import logfire
 
-from pydantic_ai_spikes.harmon_ai_zer.base import OTEL_EXPORTER_OTLP_ENDPOINT
+from pydantic_ai_spikes.ai_extract_info.base import OTEL_EXPORTER_OTLP_ENDPOINT
 
 
 def setup_telemetry():

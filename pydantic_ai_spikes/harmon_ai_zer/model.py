@@ -1,7 +1,7 @@
 from pydantic_ai.models.ollama import OllamaModel
 from pydantic_ai.providers.ollama import OllamaProvider
 
-from pydantic_ai_spikes.ai_responder.base import OLLAMA_MODEL_NAME
+from pydantic_ai_spikes.harmon_ai_zer.base import OLLAMA_MODEL_NAME
 from pydantic_ai_spikes.harmon_ai_zer.base import OLLAMA_SERVER_URL
 
 ollama_provider = OllamaProvider(
