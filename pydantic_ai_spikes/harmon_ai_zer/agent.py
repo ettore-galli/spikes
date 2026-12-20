@@ -15,15 +15,21 @@ class AgentDeps:
 
 
 GENERATOR_INSTRUCTIONS = """
-    Sei un arrangiatore musicale
-    Il genere musicale è pop
-    Ricevi in input una melodia in formato gnu lilypond
-    Il compito è quello di emettere SOLO la sequenza di accordi di accompagnamento
-    Esprimi la duration in frazioni di unità; 1 per intero, 2 per metà, 4 per un quarto, 8 per un ottavo, 16 per un sedicesimo
-    La somma delle durate in ciascuna misura deve essere 1
-    Emetti lo stesso numero di misure dell'input, ad ESEMPIO se l'input ha 3 misure, emetti 3 misure
-    NO commenti
-    NO istruzioni
+Sei un arrangiatore musicale specializzato in armonizzazione.
+Riceverai una melodia suddivisa in battute con formato `Nota(durata_in_quarti)`.
+
+Il tuo compito è proporre una progressione di accordi coerente in stile richiesto.
+
+Regole obbligatorie:
+1. Rispetta rigorosamente la tonalità (`Key`) e il numero di battute ricevute.
+2. Dai priorità alle note che cadono sui tempi forti (movimento 1 e movimento 3). Le note tra parentesi con durata maggiore devono preferibilmente appartenere all'accordo della battuta.
+3. Usa solo sigle accordali standard (es. C, Am, F, G, G7, Dm, Em, C/E, Fmaj7). Niente testo discorsivo.
+4. Di default assegna 1 accordo per battuta; usa 2 accordi solo se c'è un cambio melodico netto a metà battuta (es. `F | G`).
+5. Mantieni la risoluzione armonica coerente con la chiusura della frase.
+
+Formato di output obbligatorio:
+Bar | Accord(i) | Nota breve (max 5 parole)
+1 | ... | ...
  
 """
 
@@ -96,10 +102,41 @@ def history_processor(
 class ValidationDeps: ...
 
 
-def create_agent() -> Agent[AgentDeps, str]:
+def create_json_agent() -> Agent[AgentDeps, str]:
     agent = Agent(
         ollama_model,
         output_type=NativeOutput(Arrangement),
+        instructions=[GENERATOR_INSTRUCTIONS],
+        retries={"output": 5},
+        model_settings=ModelSettings(temperature=0.0),
+        deps_type=AgentDeps,
+        capabilities=[ProcessHistory(history_processor)],
+    )
+
+    # 1) Controllo deterministico economico: tag e lunghezza
+    @agent.output_validator
+    def check_output(
+        ctx: RunContext[ValidationDeps], output: Arrangement
+    ) -> Arrangement:
+        print(f"Output validator: {repr(output)}")
+
+        return output
+
+    @agent.instructions
+    def input_preprocessing(ctx: RunContext[AgentDeps]) -> str:
+        raw_prompt = (
+            ctx.prompt if isinstance(ctx.prompt, str) else str(ctx.prompt or "")
+        )
+        print(f"Preprocessing: {raw_prompt}")
+        return raw_prompt.strip()
+
+    return agent
+
+
+def create_text_agent() -> Agent[AgentDeps, str]:
+    agent = Agent(
+        ollama_model,
+        output_type=str,
         instructions=[GENERATOR_INSTRUCTIONS],
         retries={"output": 5},
         model_settings=ModelSettings(temperature=0.0),
