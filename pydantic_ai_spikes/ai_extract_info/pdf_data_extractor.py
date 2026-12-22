@@ -5,7 +5,6 @@ from pymupdf import Document, Page
 from pydantic_ai import Agent
 
 from pydantic_ai_spikes.ai_extract_info.base import DOCUMENT_WINDOW
-from pydantic_ai_spikes.ai_extract_info.pdf_text_extractor import PdfTextExtractor
 from pydantic_ai_spikes.ai_extract_info.agent import AgentDeps, Transistor
 
 BlockType = tuple[float, float, float, float, str, int, int]
