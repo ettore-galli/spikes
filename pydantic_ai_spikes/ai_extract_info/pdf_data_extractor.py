@@ -25,7 +25,7 @@ def extract_pdf_data(
         raw_text_page: str = page.get_text()
 
         print(
-            f"{raw_text_page[:20]}...{raw_text_page[-20:]}",
+            f"{raw_text_page[:30]}...{raw_text_page[-30:]}",
         )
 
         response = agent.run_sync(user_prompt=raw_text_page, deps=AgentDeps())

@@ -16,27 +16,36 @@ class AgentDeps:
 
 
 GENERATOR_INSTRUCTIONS = """
-Sei un attento estrattore di dati da testo libero.
-Riceverai un testo grezzo
-Dovrai estrarrei i campi richiesti dal formato di output, cercandolinel testo.
+Sei un estrattore di parametri di transistor. 
+Ricevi testo grezzo da datasheet e restituisci solo un oggetto JSON conforme allo schema.
 
- 
- 
+Regole:
+- beta: cerca hFE, hfe, β, beta, DC current gain. Se ci sono più valori, scegli quello con condizioni di test più complete. Restituisci solo il numero, senza unità. Se non presente, null.
+- ic: cerca Collector Current, Ic max, I_C. Restituisci solo il numero, senza unità. Se non presente, null.
+- vce0: cerca VCEO, VCES, Collector-Emitter Voltage. Restituisci solo il numero, senza unità. Se non presente, null.
+- Non inventare valori. Non aggiungere spiegazioni. Non usare markdown.
+
 """
 
 
 class Transistor(BaseModel):
     beta: float | None = Field(
         default=None,
-        description="Current gain, hfe, hFE, β, or beta.",
+        description="DC current gain. Look for hFE, hfe, β, beta, DC current gain. "
+        "If multiple values exist, pick the one with test conditions. "
+        "Return a number only, no units. If not found, null.",
     )
-    vcesat: float | None = Field(
+    ic: float | None = Field(
         default=None,
-        description="Collector-emitter saturation voltage. May be written as Vce(sat), VCEsat, or Vcesat.",
+        description="Maximum collector current. Look for Ic max, Collector Current, I_C. "
+        "Return the numeric value in mA if the datasheet uses mA, "
+        "or in A if it uses A. No units in output. If not found, null.",
     )
-    icmax: float | None = Field(
+    vce0: float | None = Field(
         default=None,
-        description="Maximum collector current. May be written as Ic(max), ICmax, or Icmax.",
+        description="Maximum collector-emitter voltage. Look for VCEO, VCES, "
+        "Collector-Emitter Voltage. Return a number only (volts). "
+        "If not found, null.",
     )
 
     @staticmethod
@@ -46,8 +55,8 @@ class Transistor(BaseModel):
     def merge(self, other) -> Transistor:
         return Transistor(
             beta=self.nvl(self.beta, other.beta),
-            vcesat=self.nvl(self.vcesat, other.vcesat),
-            icmax=self.nvl(self.icmax, other.icmax),
+            ic=self.nvl(self.ic, other.ic),
+            vce0=self.nvl(self.vce0, other.vce0),
         )
 
 
@@ -68,7 +77,7 @@ def create_json_agent() -> Agent[AgentDeps, Transistor]:
         output_type=NativeOutput(Transistor),
         instructions=[GENERATOR_INSTRUCTIONS],
         retries={"output": 5},
-        model_settings=ModelSettings(temperature=0.0),
+        model_settings=ModelSettings(temperature=0.0, thinking=False),
         deps_type=AgentDeps,
         capabilities=[ProcessHistory(history_processor)],
     )
