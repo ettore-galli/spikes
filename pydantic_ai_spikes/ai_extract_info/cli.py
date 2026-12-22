@@ -3,7 +3,7 @@ from typing import Any, Callable
 
 from pydantic_ai import Agent
 
-from pydantic_ai_spikes.ai_extract_info.pdf_data_extractor import extract_pdf_data, legacy_extract_pdf_data
+from pydantic_ai_spikes.ai_extract_info.pdf_data_extractor import extract_pdf_data
 from pydantic_ai_spikes.ai_extract_info.telemetry import setup_telemetry
 from pydantic_ai_spikes.ai_extract_info.agent import (
     create_json_agent,
