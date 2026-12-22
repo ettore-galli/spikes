@@ -7,25 +7,13 @@ from pydantic_ai_spikes.ai_extract_info.pdf_text_extractor import PdfTextExtract
 from pydantic_ai_spikes.ai_extract_info.agent import AgentDeps, Transistor
 
 
-def legacy_extract_pdf_data(
-    agent: Agent,
-    user_input: str,
-    console_response: Callable[..., Any],
-):
-    document = f"data/{user_input}.PDF"
-    raw_data = PdfTextExtractor().extract_text_content(document)
-    prompt = raw_data
-    response = agent.run_sync(user_prompt=prompt, deps=AgentDeps())
-    console_response("\n", "-" * 78, "\n", response.output, "\n", "-" * 78, "\n")
-
-
 def extract_pdf_data(
     agent: Agent,
     user_input: str,
     console_response: Callable[..., Any],
 ) -> Transistor:
     _ = console_response
-    
+
     window = 2000
     overlap = 100
 

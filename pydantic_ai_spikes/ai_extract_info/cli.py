@@ -41,8 +41,4 @@ if __name__ == "__main__":
     t1 = datetime.now()
     show_response(response=response, console_response=print)
     print(f"Time: {t1-t0}")
-    # legacy_extract_pdf_data(
-    #     agent=create_json_agent(), user_input=user_input, console_response=print
-    # )
-    # t2 = datetime.now()
-    # print(f"Time: {t2-t1}")
+ 
