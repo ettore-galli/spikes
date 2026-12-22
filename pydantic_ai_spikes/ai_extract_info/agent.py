@@ -1,6 +1,7 @@
+from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 from pydantic_ai import Agent, ModelMessage, ModelSettings, NativeOutput, RunContext
@@ -15,18 +16,39 @@ class AgentDeps:
 
 
 GENERATOR_INSTRUCTIONS = """
-Sei un atento lettore di testo estratto da PDF.
+Sei un attento estrattore di dati da testo libero.
 Riceverai un testo grezzo
-Dovrai estrarrei campi in formato JSON che ti verranno chiesti
+Dovrai estrarrei i campi richiesti dal formato di output, cercandolinel testo.
+
  
  
 """
 
 
 class Transistor(BaseModel):
-    beta: float | None
-    vcesat: float | None
-    icmax: float | None
+    beta: float | None = Field(
+        default=None,
+        description="Current gain. May also be referred to as hfe, hFE, β, or beta.",
+    )
+    vcesat: float | None = Field(
+        default=None,
+        description="Collector-emitter saturation voltage. May be written as Vce(sat), VCEsat, or Vcesat.",
+    )
+    icmax: float | None = Field(
+        default=None,
+        description="Maximum collector current. May be written as Ic(max), ICmax, or Icmax.",
+    )
+
+    @staticmethod
+    def nvl(first: Any, second: Any):
+        return first if first is not None else second
+
+    def merge(self, other) -> Transistor:
+        return Transistor(
+            beta=self.nvl(self.beta, other.beta),
+            vcesat=self.nvl(self.vcesat, other.vcesat),
+            icmax=self.nvl(self.icmax, other.icmax),
+        )
 
 
 def history_processor(
@@ -40,7 +62,7 @@ def history_processor(
 class ValidationDeps: ...
 
 
-def create_json_agent() -> Agent[AgentDeps, str]:
+def create_json_agent() -> Agent[AgentDeps, Transistor]:
     agent = Agent(
         ollama_model,
         output_type=NativeOutput(Transistor),
