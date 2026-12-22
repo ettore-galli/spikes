@@ -28,7 +28,7 @@ Dovrai estrarrei i campi richiesti dal formato di output, cercandolinel testo.
 class Transistor(BaseModel):
     beta: float | None = Field(
         default=None,
-        description="Current gain. May also be referred to as hfe, hFE, β, or beta.",
+        description="Current gain, hfe, hFE, β, or beta.",
     )
     vcesat: float | None = Field(
         default=None,

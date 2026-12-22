@@ -1,0 +1,494 @@
+ Semiconductor Components Industries, LLC, 2001
+November, 2000 – Rev. 31
+Publication Order Number:2N3903/D2N3903, 2N39042N3903 is a Preferred Device
+General Purpose
+TransistorsNPN SiliconMAXIMUM RATINGSRating
+Symbol
+Value
+UnitCollector–Emitter Voltage
+VCEO
+40
+VdcCollector–Base Voltage
+VCBO
+60
+VdcEmitter–Base Voltage
+VEBO
+6.0
+VdcCollector Current – Continuous
+IC
+200
+mAdcTotal Device Dissipation@ TA = 25°C
+Derate above 25°CPD625
+5.0
+mW
+mW/°CTotal Device Dissipation@ TC = 25°C
+Derate above 25°CPD1.5
+12
+Watts
+mW/°COperating and Storage JunctionTemperature RangeTJ, Tstg
+–55 to+150°CTHERMAL CHARACTERISTICS (Note 1.)Characteristic
+Symbol
+Max
+UnitThermal Resistance,Junction to AmbientRθJA
+200
+°C/WThermal Resistance,Junction to CaseRθJC
+83.3
+°C/W1. Indicates Data in addition to JEDEC Requirements.Device
+Package
+ShippingORDERING INFORMATION2N3903
+TO–92http://onsemi.comTO–92
+CASE 29
+STYLE 15000 Units/Box3
+2
+1Preferred devices are recommended choices for future use
+and best overall value.2N3903RLRM
+TO–92
+2000/Ammo PackCOLLECTOR32
+BASE1
+EMITTER2N3904
+TO–92
+5000 Units/Box2N3904RLRA
+TO–92
+2000/Tape & Reel2N3904RLRE
+TO–92
+2000/Tape & Reel2N3904RLRM
+TO–92
+2000/Ammo PackSTYLE 1Y
+= Year
+WW
+= Work WeekMARKING DIAGRAMS2N
+3903
+YWW2N3904RLRP
+TO–92
+2000/Ammo Pack2N
+3904
+YWW2N3904RL1
+TO–92
+2000/Tape & Reel2N3904ZL1
+TO–92
+2000/Ammo Pack2N3903, 2N3904http://onsemi.com2ELECTRICAL CHARACTERISTICS (TA = 25°C unless otherwise noted)Characteristic
+Symbol
+Min
+Max
+UnitOFF CHARACTERISTICSCollector–Emitter Breakdown Voltage (Note 2.) (IC = 1.0 mAdc, IB = 0)
+V(BR)CEO
+40
+–
+VdcCollector–Base Breakdown Voltage (IC = 10 Adc, IE = 0)
+V(BR)CBO
+60
+–
+VdcEmitter–Base Breakdown Voltage (IE = 10 Adc, IC = 0)
+V(BR)EBO
+6.0
+–
+VdcBase Cutoff Current (VCE = 30 Vdc, VEB = 3.0 Vdc)
+IBL
+–
+50
+nAdcCollector Cutoff Current (VCE = 30 Vdc, VEB = 3.0 Vdc)
+ICEX
+–
+50
+nAdcON CHARACTERISTICSDC Current Gain (Note 2.)(IC = 0.1 mAdc, VCE = 1.0 Vdc)
+2N3903
+2N3904
+(IC = 1.0 mAdc, VCE = 1.0 Vdc)
+2N3903
+2N3904
+(IC = 10 mAdc, VCE = 1.0 Vdc)
+2N3903
+2N3904
+(IC = 50 mAdc, VCE = 1.0 Vdc)
+2N3903
+2N3904
+(IC = 100 mAdc, VCE = 1.0 Vdc)
+2N3903
+2N3904hFE20
+40
+35
+70
+50
+100
+30
+60
+15
+30–
+–
+–
+–
+150
+300
+–
+–
+–
+––Collector–Emitter Saturation Voltage (Note 2.)(IC = 10 mAdc, IB = 1.0 mAdc)
+(IC = 50 mAdc, IB = 5.0 mAdcVCE(sat)–
+–0.2
+0.3VdcBase–Emitter Saturation Voltage (Note 2.)(IC = 10 mAdc, IB = 1.0 mAdc)
+(IC = 50 mAdc, IB = 5.0 mAdc)VBE(sat)0.65
+–0.85
+0.95VdcSMALL–SIGNAL CHARACTERISTICSCurrent–Gain – Bandwidth Product(IC = 10 mAdc, VCE = 20 Vdc, f = 100 MHz)
+2N3903
+2N3904fT250
+300
+–
+–MHzOutput Capacitance (VCB = 5.0 Vdc, IE = 0, f = 1.0 MHz)
+Cobo
+–
+4.0
+pFInput Capacitance (VEB = 0.5 Vdc, IC = 0, f = 1.0 MHz)
+Cibo
+–
+8.0
+pFInput Impedance(IC = 1.0 mAdc, VCE = 10 Vdc, f = 1.0 kHz)
+2N3903
+2N3904hie1.0
+1.0
+8.0
+10k ΩVoltage Feedback Ratio(IC = 1.0 mAdc, VCE = 10 Vdc, f = 1.0 kHz)
+2N3903
+2N3904hre0.1
+0.5
+5.0
+8.0X 10–4Small–Signal Current Gain(IC = 1.0 mAdc, VCE = 10 Vdc, f = 1.0 kHz)
+2N3903
+2N3904hfe50
+100
+200
+400–Output Admittance (IC = 1.0 mAdc, VCE = 10 Vdc, f = 1.0 kHz)
+hoe
+1.0
+40
+mhosNoise Figure(IC = 100 Adc, VCE = 5.0 Vdc, RS = 1.0 k Ω, f = 1.0 kHz)
+2N3903
+2N3904NF–
+–6.0
+5.0dBSWITCHING CHARACTERISTICSDelay Time
+(VCC = 3.0 Vdc, VBE = 0.5 Vdc,
+td
+–
+35
+nsRise Time(VCC  3.0 Vdc, VBE  0.5 Vdc,IC = 10 mAdc, IB1 = 1.0 mAdc)
+tr
+–
+35
+nsStorage Time
+(VCC = 3.0 Vdc, IC = 10 mAdc,
+2N3903
+IB1 = IB2 = 1.0 mAdc)
+2N3904
+ts
+–
+–175
+200
+nsFall Time
+tf
+–
+50
+ns2. Pulse Test: Pulse Width  300 s; Duty Cycle  2%.2N3903, 2N3904http://onsemi.com3Figure 1. Delay and Rise TimeEquivalent Test CircuitFigure 2. Storage and Fall TimeEquivalent Test Circuit+3 V27510 k1N916
+CS < 4 pF*+3 V27510 kCS < 4 pF*
+< 1 ns
+-0.5 V+10.9 V
+300 ns
+DUTY CYCLE = 2%< 1 ns
+-9.1 V′+10.9 V
+DUTY CYCLE = 2%t1010 < t1 < 500 s* Total shunt capacitance of test jig and connectorsTYPICAL TRANSIENT CHARACTERISTICSFigure 3. CapacitanceREVERSE BIAS VOLTAGE (VOLTS)2.03.05.07.0101.0
+0.1Figure 4. Charge DataIC, COLLECTOR CURRENT (mA)50001.0VCC = 40 V
+IC/IB = 10Q, CHARGE (pC)300020001000500300
+20070010050
+702.0 3.0
+5.0 7.0 10
+20
+30
+50 70 100
+200CAPACITANCE (pF)1.0
+2.0 3.0
+5.0 7.0 10
+20 30 40
+0.2 0.3
+0.5 0.7QTQACiboCoboTJ = 25°C
+TJ = 125°C2N3903, 2N3904http://onsemi.com4Figure 5. Turn–On TimeIC, COLLECTOR CURRENT (mA)70
+100200
+30050050Figure 6. Rise TimeIC, COLLECTOR CURRENT (mA)TIME (ns)1.0
+2.0
+3.0
+10
+20
+70
+5
+100t  , RISE TIME (ns)Figure 7. Storage TimeIC, COLLECTOR CURRENT (mA)Figure 8. Fall TimeIC, COLLECTOR CURRENT (mA)5.0 7.0
+30
+50
+200103072070
+100200
+300500501.0
+2.0
+3.0
+10
+20
+70
+5
+100
+5.0 7.0
+30
+50
+200103072070
+100200
+300500501.0
+2.0
+3.0
+10
+20
+70
+5
+100
+5.0 7.0
+30
+50
+200103072070
+100200
+300500501.0
+2.0
+3.0
+10
+20
+70
+5
+100
+5.0 7.0
+30
+50
+2001030720r
+t  , FALL TIME (ns)
+ft  , STORAGE TIME (ns)
+s′VCC = 40 V
+IC/IB = 10VCC = 40 V
+IB1 = IB2IC/IB = 20IC/IB = 10IC/IB = 10tr @ VCC = 3.0 Vtd @ VOB = 0 V40 V15 V2.0 VIC/IB = 10IC/IB = 20IC/IB = 10
+IC/IB = 20t′s = ts - 1/8 tf
+IB1 = IB2TYPICAL AUDIO SMALL–SIGNAL CHARACTERISTICSNOISE FIGURE VARIATIONS
+(VCE = 5.0 Vdc, TA = 25°C, Bandwidth = 1.0 Hz)Figure 9.f, FREQUENCY (kHz)468101220.1Figure 10.RS, SOURCE RESISTANCE (k OHMS)0NF, NOISE FIGURE (dB)1.0
+2.0
+4.0
+10
+20
+40
+0.2
+0.4
+0
+10046810122140.1
+1.0
+2.0
+4.0
+10
+20
+40
+0.2
+0.4
+100NF, NOISE FIGURE (dB)f = 1.0 kHz
+IC = 1.0 mAIC = 0.5 mAIC = 50 AIC = 100 ASOURCE RESISTANCE = 200 
+IC = 1.0 mASOURCE RESISTANCE = 200 
+IC = 0.5 mASOURCE RESISTANCE = 500 
+IC = 100 ASOURCE RESISTANCE = 1.0 k
+IC = 50 A2N3903, 2N3904http://onsemi.com5h PARAMETERS
+(VCE = 10 Vdc, f = 1.0 kHz, TA = 25°C)Figure 11. Current GainIC, COLLECTOR CURRENT (mA)7010020030050Figure 12. Output AdmittanceIC, COLLECTOR CURRENT (mA)h    , CURRENT GAINh    , OUTPUT ADMITTANCE (   mhos)Figure 13. Input ImpedanceIC, COLLECTOR CURRENT (mA)Figure 14. Voltage Feedback RatioIC, COLLECTOR CURRENT (mA)3010050510202.03.05.07.0101.00.1
+0.2
+1.0
+2.0
+5.0
+0.5
+10
+0.3
+0.5
+3.00.72.05.010201.00.20.5oe
+h    , VOLTAGE FEEDBACK RATIO (X 10    )
+reh    , INPUT IMPEDANCE (k OHMS)
+ie0.1
+0.2
+1.0
+2.0
+5.0
+10
+0.3
+0.5
+3.00.1
+0.2
+1.0
+2.0
+5.0
+10
+0.3
+0.5
+3.021
+0.1
+0.2
+1.0
+2.0
+5.0
+10
+0.3
+0.5
+3.0fe
+-42N3903, 2N3904http://onsemi.com6TYPICAL STATIC CHARACTERISTICSFigure 15. DC Current GainIC, COLLECTOR CURRENT (mA)0.30.50.71.02.00.20.1h     , DC CURRENT GAIN (NORMALIZED)0.5
+2.0
+3.0
+10
+50
+70
+0.2
+0.3
+0.1
+100
+1.0
+0.7
+200
+30
+20
+5.0
+7.0FEVCE = 1.0 V
+TJ = +125°C+25°C-55°CFigure 16. Collector Saturation RegionIB, BASE CURRENT (mA)0.40.60.81.00.20.1V     , COLLECTOR EMITTER VOLTAGE (VOLTS)0.5
+2.0
+3.0
+10
+0.2
+0.3
+0
+1.0
+0.7
+5.0
+7.0CEIC = 1.0 mATJ = 25°C0.07
+0.05
+0.03
+0.02
+0.0110 mA
+30 mA
+100 mAFigure 17. “ON” VoltagesIC, COLLECTOR CURRENT (mA)0.40.60.81.01.20.2Figure 18. Temperature CoefficientsIC, COLLECTOR CURRENT (mA)V, VOLTAGE (VOLTS)1.0
+2.0
+5.0
+10
+20
+50
+0
+100-0.500.51.00
+60
+80
+120
+140
+160
+180
+20
+40
+100COEFFICIENT (mV/  C)200-1.0-1.5-2.0
+200°TJ = 25°CVBE(sat) @ IC/IB =10VCE(sat) @ IC/IB =10VBE @ VCE =1.0 V+25°C TO +125°C-55°C TO +25°C+25°C TO +125°C-55°C TO +25°CVC FOR VCE(sat)VB FOR VBE(sat)2N3903, 2N3904http://onsemi.com7PACKAGE DIMENSIONSTO–92
+TO–226AA
+CASE 29–11ISSUE AL
+NOTES:1. DIMENSIONING AND TOLERANCING PER ANSI
+Y14.5M, 1982.
+2. CONTROLLING DIMENSION: INCH.
+3. CONTOUR OF PACKAGE BEYOND DIMENSION R
+IS UNCONTROLLED.
+4. LEAD DIMENSION IS UNCONTROLLED IN P AND
+BEYOND DIMENSION K MINIMUM.RAPJLBKG
+HSECTION X–XC
+VDNNX XSEATING
+PLANE
+DIM
+MIN
+MAX
+MIN
+MAX
+MILLIMETERS
+INCHESA
+0.175
+0.205
+4.45
+5.20
+B
+0.170
+0.210
+4.32
+5.33
+C
+0.125
+0.165
+3.18
+4.19
+D
+0.016
+0.021
+0.407
+0.533
+G
+0.045
+0.055
+1.15
+1.39
+H
+0.095
+0.105
+2.42
+2.66
+J
+0.015
+0.020
+0.39
+0.50
+K
+0.500
+---
+12.70
+---
+L
+0.250
+---
+6.35
+---
+N
+0.080
+0.105
+2.04
+2.66
+P
+---
+0.100
+---
+2.54
+R
+0.115
+---
+2.93
+---
+V
+0.135
+---
+3.43
+---
+1STYLE 1:PIN 1.
+EMITTER
+2.
+BASE
+3.
+COLLECTORSTYLE 14:PIN 1.
+EMITTER
+2.
+COLLECTOR
+3.
+BASE2N3903, 2N3904http://onsemi.com8ON Semiconductor and           are trademarks of Semiconductor Components Industries, LLC (SCILLC).  SCILLC reserves the right to make changes
+without further notice to any products herein.  SCILLC makes no warranty, representation or guarantee regarding the suitability of its products for any particular
+purpose, nor does SCILLC assume any liability arising out of the application or use of any product or circuit, and specifically disclaims any and all liability,
+including without limitation special, consequential or incidental damages.  “Typical” parameters which may be provided in SCILLC data sheets and/or
+specifications can and do vary in different applications and actual performance may vary over time.  All operating parameters, including “Typicals” must be
+validated for each customer application by customer’s technical experts.  SCILLC does not convey any license under its patent rights nor the rights of others.
+SCILLC products are not designed, intended, or authorized for use as components in systems intended for surgical implant into the body, or other applications
+intended to support or sustain life, or for any other application in which the failure of the SCILLC product could create a situation where personal injury or
+death may occur.  Should Buyer purchase or use SCILLC products for any such unintended or unauthorized application, Buyer shall indemnify and hold
+SCILLC and its officers, employees, subsidiaries, affiliates, and distributors harmless against all claims, costs, damages, and expenses, and reasonable
+attorney fees arising out of, directly or indirectly, any claim of personal injury or death associated with such unintended or unauthorized use, even if such claim
+alleges that SCILLC was negligent regarding the design or manufacture of the part.  SCILLC is an Equal Opportunity/Affirmative Action Employer.PUBLICATION ORDERING INFORMATIONJAPAN: ON Semiconductor, Japan Customer Focus Center4–32–1 Nishi–Gotanda, Shinagawa–ku, Tokyo, Japan 141–0031
+Phone: 81–3–5740–2700
+Email: r14525@onsemi.comON Semiconductor Website:  http://onsemi.comFor additional information, please contact your local
+Sales Representative.2N3903/DLiterature Fulfillment:Literature Distribution Center for ON Semiconductor
+P.O. Box 5163, Denver, Colorado 80217 USA
+Phone: 303–675–2175 or 800–344–3860 Toll Free USA/Canada
+Fax: 303–675–2176 or 800–344–3867 Toll Free USA/Canada
+Email: ONlit@hibbertco.comN. American Technical Support: 800–282–9855 Toll Free USA/Canada

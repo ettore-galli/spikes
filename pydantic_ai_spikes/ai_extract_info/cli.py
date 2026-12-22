@@ -35,8 +35,9 @@ if __name__ == "__main__":
     # user_input = "2SC1969"
     # user_input = "2N3905"
     user_input = "2N3903"
+    document = f"data/{user_input}.PDF"
     response = extract_pdf_data(
-        agent=create_json_agent(), user_input=user_input, console_response=print
+        agent=create_json_agent(), document=document, console_response=print
     )
     t1 = datetime.now()
     show_response(response=response, console_response=print)
