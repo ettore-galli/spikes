@@ -14,8 +14,8 @@ def extract_pdf_data(
 ) -> Transistor:
     _ = console_response
 
-    window = 2000
-    overlap = 100
+    window = 3000
+    overlap = 400
 
     data = Transistor()
 
