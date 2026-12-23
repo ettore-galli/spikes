@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Accordatore Violino - Minimale</title>
+</head>
+<body>
+
+    <button id="startBtn">Start</button>
+    <button id="stopBtn" disabled>Stop</button>
+
+    <hr>
+
+    <div>Nota: <span id="note">--</span></div>
+    <div>Frequenza: <span id="detectedFreq">-- Hz</span></div>
+    <div>Stato: <span id="tuningStatus"></span></div>
+
+    <hr>
+
+    <ul>
+        <li id="string-G">G3 (196.00 Hz)</li>
+        <li id="string-D">D4 (293.66 Hz)</li>
+        <li id="string-A">A4 (440.00 Hz)</li>
+        <li id="string-E">E5 (659.26 Hz)</li>
+    </ul>
+
+    <script src="./tuner.js"></script>
+</body>
+</html>
