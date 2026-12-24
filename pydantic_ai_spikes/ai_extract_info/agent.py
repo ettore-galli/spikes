@@ -6,7 +6,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, field_validator
 from pydantic_ai import Agent, ModelMessage, ModelSettings, NativeOutput, RunContext
 from pydantic_ai.capabilities import ProcessHistory
-from pydantic_ai_spikes.ai_extract_info.model import ollama_model
+from pydantic_ai_spikes.ai_extract_info.model_mlx import mlx_model
 
 
 @dataclass
@@ -73,7 +73,7 @@ class ValidationDeps: ...
 
 def create_json_agent() -> Agent[AgentDeps, Transistor]:
     agent = Agent(
-        ollama_model,
+        mlx_model,
         output_type=NativeOutput(Transistor),
         instructions=[GENERATOR_INSTRUCTIONS],
         retries={"output": 5},

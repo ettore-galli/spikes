@@ -1,6 +1,9 @@
 OLLAMA_SERVER_URL = "http://localhost:11434/v1"
 OLLAMA_MODEL_NAME = "qwen3:4b-instruct-2507-q4_K_M"
 
+MLX_SERVE_URL = "http://localhost:11234/v1"
+MLX_MODEL_NAME = "gemma-4-12b-it-4bit"  
+
 OLLAMA_CONTEXT_LENGTH = 4096
 DOCUMENT_WINDOW = 2000
 
