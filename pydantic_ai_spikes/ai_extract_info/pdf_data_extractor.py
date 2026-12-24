@@ -4,7 +4,6 @@ from pymupdf import Document, Page
 
 from pydantic_ai import Agent
 
-from pydantic_ai_spikes.ai_extract_info.base import DOCUMENT_WINDOW
 from pydantic_ai_spikes.ai_extract_info.agent import AgentDeps, Transistor
 
 BlockType = tuple[float, float, float, float, str, int, int]
@@ -20,8 +19,6 @@ def extract_pdf_data(
     data = Transistor()
     document: Document = pymupdf.open(document)
 
-    def search_and_merge(current_data: Transistor)->Transistor:
-        ...
 
     for page in document:
         page_number = page.number + 1
@@ -37,6 +34,6 @@ def extract_pdf_data(
 
         data = data.merge(response.output)
 
-        console_response(f"intermedio ({percent}%): {data}")
+        console_response(f"intermedio ({percent}%): {data}; n° retry: {response.usage.requests}")
 
     return data
