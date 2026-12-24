@@ -98,7 +98,7 @@ def create_json_agent() -> Agent[AgentDeps, Transistor]:
 
 def create_text_agent() -> Agent[AgentDeps, str]:
     agent = Agent(
-        ollama_model,
+        mlx_model,
         output_type=str,
         instructions=[GENERATOR_INSTRUCTIONS],
         retries={"output": 5},
