@@ -20,17 +20,23 @@ def extract_pdf_data(
     data = Transistor()
     document: Document = pymupdf.open(document)
 
+    def search_and_merge(current_data: Transistor)->Transistor:
+        ...
+
     for page in document:
+        page_number = page.number + 1
+        percent: float = 100 * page_number / document.page_count
 
         raw_text_page: str = page.get_text()
 
-        print(
-            f"{raw_text_page[:30]}...{raw_text_page[-30:]}",
+        console_response(
+            f"Pag {page_number}/{document.page_count}; length={len(raw_text_page)}",
         )
 
         response = agent.run_sync(user_prompt=raw_text_page, deps=AgentDeps())
 
         data = data.merge(response.output)
-        print(f"intermedio: {data}")
+
+        console_response(f"intermedio ({percent}%): {data}")
 
     return data

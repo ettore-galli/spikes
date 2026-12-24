@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 from pydantic_ai import Agent, ModelMessage, ModelSettings, NativeOutput, RunContext
 from pydantic_ai.capabilities import ProcessHistory
 from pydantic_ai_spikes.ai_extract_info.model_mlx import mlx_model
+from pydantic_ai.models.openai import OpenAIChatModel
 
 
 @dataclass
@@ -71,9 +72,9 @@ def history_processor(
 class ValidationDeps: ...
 
 
-def create_json_agent() -> Agent[AgentDeps, Transistor]:
+def create_json_agent(model: OpenAIChatModel) -> Agent[AgentDeps, Transistor]:
     agent = Agent(
-        mlx_model,
+        model,
         output_type=NativeOutput(Transistor),
         instructions=[GENERATOR_INSTRUCTIONS],
         retries={"output": 5},
