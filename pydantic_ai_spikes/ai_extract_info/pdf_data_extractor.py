@@ -4,7 +4,7 @@ from pymupdf import Document, Page
 
 from pydantic_ai import Agent
 
-from pydantic_ai_spikes.ai_extract_info.agent import AgentDeps, Transistor
+from pydantic_ai_spikes.ai_extract_info.json_agent import AgentDeps, Transistor
 
 BlockType = tuple[float, float, float, float, str, int, int]
 
