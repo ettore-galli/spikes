@@ -22,38 +22,6 @@ Rispondi alle domande in modo conciso e puntuale.
 """
 
 
-class Transistor(BaseModel):
-    beta: float | None = Field(
-        default=None,
-        description="DC current gain. Look for hFE, hfe, β, beta, DC current gain. "
-        "If multiple values exist, pick the one with test conditions. "
-        "Return a number only, no units. If not found, null.",
-    )
-    ic: float | None = Field(
-        default=None,
-        description="Maximum collector current. Look for Ic max, Collector Current, I_C. "
-        "Return the numeric value in mA if the datasheet uses mA, "
-        "or in A if it uses A. No units in output. If not found, null.",
-    )
-    vce0: float | None = Field(
-        default=None,
-        description="Maximum collector-emitter voltage. Look for VCEO, VCES, "
-        "Collector-Emitter Voltage. Return a number only (volts). "
-        "If not found, null.",
-    )
-
-    @staticmethod
-    def nvl(first: Any, second: Any):
-        return first if first is not None else second
-
-    def merge(self, other) -> Transistor:
-        return Transistor(
-            beta=self.nvl(self.beta, other.beta),
-            ic=self.nvl(self.ic, other.ic),
-            vce0=self.nvl(self.vce0, other.vce0),
-        )
-
-
 def history_processor(
     ctx: RunContext[AgentDeps],
     messages: list[ModelMessage],
@@ -65,52 +33,19 @@ def history_processor(
 class ValidationDeps: ...
 
 
-def create_chat_agent(model: OpenAIChatModel) -> Agent[AgentDeps, Transistor]:
+def create_chat_agent(model: OpenAIChatModel) -> Agent[AgentDeps, str]:
     agent = Agent(
         model,
-        output_type=NativeOutput(Transistor),
-        instructions=[GENERATOR_INSTRUCTIONS],
-        retries={"output": 5},
-        model_settings=ModelSettings(temperature=0.0, thinking=False),
-        deps_type=AgentDeps,
-        capabilities=[ProcessHistory(history_processor)],
-    )
-
-    @agent.output_validator
-    def check_output(ctx: RunContext[ValidationDeps], output: Transistor) -> Transistor:
-        return output
-
-    @agent.instructions
-    def input_preprocessing(ctx: RunContext[AgentDeps]) -> str:
-        raw_prompt = (
-            ctx.prompt if isinstance(ctx.prompt, str) else str(ctx.prompt or "")
-        )
-        return raw_prompt.strip()
-
-    return agent
-
-
-def create_text_agent() -> Agent[AgentDeps, str]:
-    agent = Agent(
-        mlx_model,
         output_type=str,
         instructions=[GENERATOR_INSTRUCTIONS],
-        retries={"output": 5},
-        model_settings=ModelSettings(temperature=0.0),
+        model_settings=ModelSettings(temperature=0.2, thinking=True),
         deps_type=AgentDeps,
         capabilities=[ProcessHistory(history_processor)],
     )
 
-    # 1) Controllo deterministico economico: tag e lunghezza
     @agent.output_validator
-    def check_output(ctx: RunContext[ValidationDeps], output: Transistor) -> Transistor:
+    def check_output(ctx: RunContext[ValidationDeps], output: str) -> str:
         return output
 
-    @agent.instructions
-    def input_preprocessing(ctx: RunContext[AgentDeps]) -> str:
-        raw_prompt = (
-            ctx.prompt if isinstance(ctx.prompt, str) else str(ctx.prompt or "")
-        )
-        return raw_prompt.strip()
 
     return agent

@@ -87,37 +87,4 @@ def create_json_agent(model: OpenAIChatModel) -> Agent[AgentDeps, Transistor]:
     def check_output(ctx: RunContext[ValidationDeps], output: Transistor) -> Transistor:
         return output
 
-    @agent.instructions
-    def input_preprocessing(ctx: RunContext[AgentDeps]) -> str:
-        raw_prompt = (
-            ctx.prompt if isinstance(ctx.prompt, str) else str(ctx.prompt or "")
-        )
-        return raw_prompt.strip()
-
-    return agent
-
-
-def create_text_agent() -> Agent[AgentDeps, str]:
-    agent = Agent(
-        mlx_model,
-        output_type=str,
-        instructions=[GENERATOR_INSTRUCTIONS],
-        retries={"output": 5},
-        model_settings=ModelSettings(temperature=0.0),
-        deps_type=AgentDeps,
-        capabilities=[ProcessHistory(history_processor)],
-    )
-
-    # 1) Controllo deterministico economico: tag e lunghezza
-    @agent.output_validator
-    def check_output(ctx: RunContext[ValidationDeps], output: Transistor) -> Transistor:
-        return output
-
-    @agent.instructions
-    def input_preprocessing(ctx: RunContext[AgentDeps]) -> str:
-        raw_prompt = (
-            ctx.prompt if isinstance(ctx.prompt, str) else str(ctx.prompt or "")
-        )
-        return raw_prompt.strip()
-
     return agent
